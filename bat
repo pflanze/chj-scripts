@@ -17,7 +17,9 @@ sub usage {
 
   Options:
 
-   -l|--loop   show BAT0 percentage oneline with timestamp
+   -l|--loop [batterynumber]
+               show BAT<batterynumber> percentage oneline with timestamp
+               (default battery number is 0)
 
   (Christian Jaeger <$email>)
 ";
@@ -31,8 +33,20 @@ GetOptions("verbose"=> \$verbose,
 	   "help"=> sub{usage},
 	   "loop"=> \$opt_loop,
 	   #"dry-run"=> \$opt_dry,
-	   ) or exit 1;
-usage if @ARGV;
+    ) or exit 1;
+
+my $bat_num;
+if ($opt_loop) {
+    if (@ARGV) {
+        if (@ARGV == 1) {
+            ($bat_num) = @ARGV
+        } else {
+            usage
+        }
+    }
+} else {
+    usage if @ARGV;
+}
 
 
 # XX move?
@@ -154,7 +168,7 @@ if ($opt_loop) {
 	    if ($t > ($lasthw + $loopsleep * 10)) {
 		&$rescan ($t);
 	    }
-	    my $field= kindnum2field ("BAT","0");
+	    my $field= kindnum2field ("BAT", $bat_num // "0");
 	    show_bat_percentage (localtime."\t", $field);
 	    1
 	} || do {
