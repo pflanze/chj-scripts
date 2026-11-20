@@ -2,7 +2,7 @@
 set -euo pipefail
 IFS=
 
-tail=20
+tail=${TAIL:-20}
 
 usage() {
     echo "Usage: $0 [dir [lst-options]]"

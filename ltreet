@@ -2,7 +2,7 @@
 set -euo pipefail
 IFS=
 
-tail=20
+tail=${TAIL:-20}
 
 if [ $# = 1 ]; then
     if [ "$1" = -h -o "$1" = --help ]; then

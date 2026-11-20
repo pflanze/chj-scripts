@@ -1,5 +1,5 @@
 #!/bin/bash
 
-tail=20
+tail=${TAIL:-20}
 
 git ls-files -z "$@" | gr -z -v '(^|/)\.METADATA-v2/' | lst -zlt --time-reversed tail "$tail"
