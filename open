@@ -1,8 +1,72 @@
-#!/bin/bash
+#!/usr/bin/env perl
 
-set -euo pipefail
-IFS=
+my $copyright= <<'COPYRIGHT';
+# Copyright 2026 by Christian Jaeger <ch@christianjaeger.ch>
+# Published under the same terms as perl itself
+COPYRIGHT
 
-for f in "$@"; do
-    open-with xdg-open "$f"
-done
+use strict;
+use utf8;
+use warnings;
+use warnings FATAL => 'uninitialized';
+use experimental 'signatures';
+
+my ($email_full)= $copyright=~ / by ([^\n]*)/s;
+
+my ($mydir, $myname);
+BEGIN {
+    $0=~ /(.*?)([^\/]+)\z/s or die "?";
+    ($mydir, $myname)=($1,$2);
+}
+
+use Getopt::Long;
+use Chj::xperlfunc qw(:all);
+#use Chj::ruse;
+#use Chj::Backtrace; 
+#use FP::Show; use FP::Repl; use FP::Repl::Trap; #
+
+sub usage {
+    print STDERR map{"$_\n"} @_ if @_;
+    print "$myname ..
+
+  ($email_full)
+";
+exit (@_ ? 1 : 0);
+}
+
+our $verbose=0;
+#our $opt_dry;
+GetOptions("verbose"=> \$verbose,
+	   "help"=> sub{usage},
+	   #"dry-run"=> \$opt_dry,
+	   ) or exit 1;
+
+
+my @libreoffice;
+my @other;
+
+for my $path (@ARGV) {
+    if ($path =~ /\.(ods|odt|xls|xlsx|doc)$/s) {
+        push @libreoffice, $path;
+    } else {
+        push @other, $path;
+    }
+}
+
+if (@libreoffice) {
+    for my $path (@libreoffice) {
+        if (! -e $path) {
+            # make sure libreoffice treats this file as a file to deal
+            # with (to create)
+            xxsystem "touch", $path;
+        }
+    }
+    # XX also if fails, start without daemonize. Does open-with
+    # already do this? No it doesn't.
+    xxsystem "open-with", "libreoffice", @libreoffice
+}
+
+if (@other) {
+    xxsystem "open-with", "xdg-open", @other
+}
+
