@@ -31,5 +31,13 @@ LOGDIR=~/log/"$name"-"$HASH"
 
 private mkdir -p "$LOGDIR"
 
-exec daemonize --start --hash-input "$HASH" --multilog "$LOGDIR" "$cmd" "$@"
+# daemonize can't be told to be quiet *and* exit with non-0 code, thus
+# instead check its stderr (bah):
+msg=$(daemonize --start --hash-input "$HASH" --multilog "$LOGDIR" "$cmd" "$@" 2>&1)
 
+if printf '%s' "$msg" | grep -q 'daemon already running'; then
+    # re-open files again in a multi-window application that hasn't exited
+    "$cmd" "$@"
+else
+    printf '%s' "$msg"
+fi

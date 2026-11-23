@@ -61,8 +61,8 @@ if (@libreoffice) {
             xxsystem "touch", $path;
         }
     }
-    # XX also if fails, start without daemonize. Does open-with
-    # already do this? No it doesn't.
+    # (`open-with` runs the program outside daemonize if already
+    # running, thus this is always OK.)
     xxsystem "open-with", "libreoffice", @libreoffice
 }
 
