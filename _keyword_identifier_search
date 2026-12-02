@@ -63,7 +63,7 @@ fi
 keyword=$(basename "$0")
 
 run() {
-    g-ls-files -z | lst -z: --show-function "${opts[@]}" filter f file-grep g"$opt_i" '\b'"$keyword"'\s+'"${args[@]}"'\b'
+    g-ls-files -z | lst -z: --show-function "${opts[@]}" filter f file-grep g"$opt_i" '\b(?:'"$keyword"')\s+'"${args[@]}"'\b'
 }
 
 if [ "$opt_o" = 1 ]; then

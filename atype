@@ -2,4 +2,4 @@
 set -euo pipefail
 IFS=
 
-exec '(type|struct|enum)' "$@"
+exec 'struct|enum|type' "$@"
