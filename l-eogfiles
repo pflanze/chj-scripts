@@ -23,10 +23,10 @@ fi
 bn="$(basename "$0")"
 
 case "$bn" in
-    l-eogfiles)
+    l-eogfiles|leogfiles)
         mode=ls
         ;;
-    lf-eogfiles)
+    lf-eogfiles|lfeogfiles)
         mode=find
         ;;
     *)
